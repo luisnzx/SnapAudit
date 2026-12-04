@@ -1,0 +1,47 @@
+{
+  "name": "snapaudit",
+  "version": "1.0.0",
+  "description": "Inspector de privacidad, conexiones salientes y telemetría en tiempo real para Windows",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "node scripts/launch.js",
+    "test": "node tests/snapaudit.test.js",
+    "build": "electron-builder"
+  },
+  "build": {
+    "appId": "com.snapaudit.desktop",
+    "productName": "SnapAudit",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "src/**/*",
+      "assets/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        "dir"
+      ],
+      "icon": "assets/icon.ico",
+      "signExecutable": false
+    }
+  },
+  "keywords": [
+    "privacy",
+    "telemetry",
+    "network",
+    "monitor",
+    "electron"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^35.0.0"
+  },
+  "dependencies": {
+    "d3-geo": "^3.1.2",
+    "topojson-client": "^3.1.0",
+    "world-atlas": "^2.0.2"
+  }
+}

@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self';" />
+  <title>SnapAudit</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <img class="brand-logo" src="../../assets/snapaudit-logo.png" width="26" height="26" alt="SnapAudit" />
+        <span class="brand-name">SnapAudit</span>
+      </div>
+
+      <nav class="tabs" role="tablist">
+        <button class="tab-btn active" data-tab="apps">Apps</button>
+        <button class="tab-btn" data-tab="map">Mapa</button>
+        <button class="tab-btn" data-tab="connections">Tráfico</button>
+        <button class="tab-btn" data-tab="startup">Inicio</button>
+        <button class="tab-btn" data-tab="disk">Disco</button>
+        <button class="tab-btn" data-tab="clipboard">Portapapeles <span class="tab-pill" id="clip-badge" hidden></span></button>
+        <button class="tab-btn" data-tab="guard">Trampa <span class="tab-pill danger" id="guard-badge" hidden></span></button>
+        <button class="tab-btn" data-tab="sensors">Sensores</button>
+        <button class="tab-btn" data-tab="blocks">Bloqueos</button>
+      </nav>
+
+      <div class="top-actions">
+        <span class="score-pill" id="privacy-score-pill" title="Puntuación de privacidad en vivo">Salud: --/100</span>
+        <button class="btn-chip" id="btn-export-html" title="Exportar informe HTML">Exportar</button>
+        <button class="btn-chip" id="btn-open-settings" title="Ajustes y Licencia">Ajustes</button>
+        <button class="btn-chip" id="btn-pause">Pausar</button>
+        <span class="live-indicator" id="live-status"><span class="dot"></span> En vivo</span>
+      </div>
+    </header>
+
+    <main class="main">
+      <div class="metrics-strip">
+        <div class="metric">
+          <span class="metric-label">Procesos con red</span>
+          <strong class="metric-value" id="m-apps">--</strong>
+          <span class="metric-sub" id="m-hidden-sub">-- ocultos / 2º plano</span>
+        </div>
+        <div class="metric">
+          <span class="metric-label">Saliente a Internet</span>
+          <strong class="metric-value" id="m-ext">--</strong>
+          <span class="metric-sub" id="m-countries-sub">-- países destino</span>
+        </div>
+        <div class="metric">
+          <span class="metric-label">Local / LAN / Escucha</span>
+          <strong class="metric-value" id="m-local">--</strong>
+          <span class="metric-sub" id="m-local-breakdown">-- IPC · -- LAN · -- escucha</span>
+        </div>
+        <div class="metric">
+          <span class="metric-label">Posible telemetría</span>
+          <strong class="metric-value" id="m-telemetry">--</strong>
+          <span class="metric-sub">Dominios de métricas/tracking</span>
+        </div>
+      </div>
+
+      <div class="toast" id="toast" hidden></div>
+
+      <!-- TAB 1: ANÁLISIS PROFUNDO POR APP -->
+      <section class="tab-panel active" id="tab-apps">
+        <div class="workspace-grid">
+          <div class="panel">
+            <div class="panel-head">
+              <div>
+                <h2>Todos los orígenes de tráfico</h2>
+                <span class="panel-note">Separados por proceso, PID y servicio interno (incluidos ocultos)</span>
+              </div>
+              <div class="filter-inline">
+                <label class="check">
+                  <input type="checkbox" id="chk-apps-hidden" />
+                  <span>Solo ocultos</span>
+                </label>
+                <input type="search" id="app-search" class="search-input" placeholder="Filtrar proceso o servicio..." />
+              </div>
+            </div>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Origen (App / Servicio)</th>
+                    <th>Estado</th>
+                    <th class="num">Internet</th>
+                    <th class="num">Local</th>
+                    <th class="num">Escucha</th>
+                    <th class="num">I/O</th>
+                  </tr>
+                </thead>
+                <tbody id="apps-tbody">
+                  <tr><td colspan="6" class="empty">Escaneando procesos y sockets...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="panel deep-panel" id="deep-analysis-panel">
+            <div class="panel-head">
+              <div>
+                <h2 id="deep-title">Análisis en extensión</h2>
+                <span class="panel-note" id="deep-subtitle">Selecciona cualquier proceso o servicio de la izquierda</span>
+              </div>
+            </div>
+            <div id="deep-body" class="deep-body">
+              <span class="muted">Haz clic en un proceso para ver qué hace, qué servicios ocultos aloja, su línea de comandos, todo lo que trafica por origen y opciones para pararlo.</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: MAPA GLOBAL -->
+      <section class="tab-panel" id="tab-map">
+        <div class="map-layout">
+          <div class="panel map-panel">
+            <div class="panel-head">
+              <div>
+                <h2>Mapa global de conexiones</h2>
+                <span class="panel-note">Rueda para zoom · Arrastra para mover · Clic para inspeccionar y pararlo</span>
+              </div>
+              <div class="map-legend">
+                <span><i class="dot origin"></i> Tu equipo</span>
+                <span><i class="dot tel"></i> Telemetría</span>
+                <span><i class="dot cloud"></i> Cloud/CDN</span>
+                <span><i class="dot gen"></i> General</span>
+              </div>
+            </div>
+            <div class="map-stage">
+              <canvas id="world-map" height="420"></canvas>
+              <div class="map-controls">
+                <button type="button" class="map-ctrl-btn" id="map-zoom-in" title="Acercar">+</button>
+                <button type="button" class="map-ctrl-btn" id="map-zoom-out" title="Alejar">−</button>
+                <button type="button" class="map-ctrl-btn" id="map-zoom-reset" title="Restablecer vista">⟲</button>
+              </div>
+              <div class="map-tooltip" id="map-tooltip" hidden></div>
+            </div>
+          </div>
+
+          <div class="panel inspector-panel">
+            <div class="panel-head">
+              <div>
+                <h2 id="insp-title">Detalle del destino</h2>
+                <span class="panel-note" id="insp-subtitle">Selecciona un nodo en el mapa o en la lista</span>
+              </div>
+            </div>
+            <div id="insp-body" class="insp-body">
+              <span class="muted">Haz clic en un destino para ver empresa, ubicación, qué trafica y opciones de bloqueo.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h2>Empresas y servidores conectados ahora</h2>
+              <span class="panel-note">Haz clic en una fila para resaltarla en el mapa</span>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Empresa / Proveedor</th>
+                  <th>Destino</th>
+                  <th>Ubicación</th>
+                  <th>Qué trafica</th>
+                  <th>Apps</th>
+                  <th class="num">Parar</th>
+                </tr>
+              </thead>
+              <tbody id="map-nodes-tbody">
+                <tr><td colspan="6" class="empty">Geolocalizando destinos...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: TODO EL TRÁFICO -->
+      <section class="tab-panel" id="tab-connections">
+        <div class="panel">
+          <div class="panel-head">
+            <div class="scope-pills" id="scope-pills">
+              <button type="button" class="scope-pill active" data-scope="all">Todo</button>
+              <button type="button" class="scope-pill" data-scope="external">Internet</button>
+              <button type="button" class="scope-pill" data-scope="loopback">Localhost (IPC)</button>
+              <button type="button" class="scope-pill" data-scope="lan">Red local / LAN</button>
+              <button type="button" class="scope-pill" data-scope="listening">Puertos en escucha</button>
+            </div>
+
+            <div class="filter-bar">
+              <label class="check">
+                <input type="checkbox" id="chk-conn-hidden" />
+                <span>Solo ocultos</span>
+              </label>
+              <label class="check">
+                <input type="checkbox" id="chk-only-telemetry" />
+                <span>Solo telemetría</span>
+              </label>
+              <input type="search" id="conn-search" class="search-input" placeholder="Buscar app, servicio, IP, puerto..." />
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>De dónde sale (App / PID)</th>
+                  <th>Tipo red</th>
+                  <th>Local → Destino</th>
+                  <th>Qué trafica / Empresa</th>
+                  <th>Estado</th>
+                  <th class="num">Parar</th>
+                </tr>
+              </thead>
+              <tbody id="conns-tbody">
+                <tr><td colspan="6" class="empty">Escaneando...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: PHANTOM STARTUP -->
+      <section class="tab-panel" id="tab-startup">
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h2>PhantomStartup — Persistencia y arranque oculto</h2>
+              <span class="panel-note">Registro (Run/RunOnce), carpetas de inicio, tareas programadas y servicios de terceros</span>
+            </div>
+            <div class="filter-inline">
+              <input type="search" id="startup-search" class="search-input" placeholder="Filtrar arranque..." />
+              <button type="button" class="btn-chip" id="btn-rescan-startup">Re-escanear</button>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Elemento</th>
+                  <th>Origen</th>
+                  <th>Qué hace / Explicación</th>
+                  <th>Comando</th>
+                  <th class="num">Acción</th>
+                </tr>
+              </thead>
+              <tbody id="startup-tbody">
+                <tr><td colspan="5" class="empty">Pulsa en esta pestaña para auditar la persistencia...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 5: DISK PULSE -->
+      <section class="tab-panel" id="tab-disk">
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h2>Unidades y salud del almacenamiento</h2>
+              <span class="panel-note">Espacio libre, tipo de unidad y sensores SMART si están disponibles</span>
+            </div>
+            <button type="button" class="btn-chip" id="btn-scan-folders">Analizar carpetas pesadas</button>
+          </div>
+          <div class="drives-grid" id="drives-grid">
+            <span class="muted">Cargando unidades...</span>
+          </div>
+          <div id="heavy-folders-box" class="heavy-folders-box" hidden></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h2>DiskPulse — Procesos leyendo o escribiendo en el SSD ahora</h2>
+              <span class="panel-note">Actividad en tiempo real y total acumulado en esta sesión</span>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Proceso</th>
+                  <th class="num">Lectura / s</th>
+                  <th class="num">Escritura / s</th>
+                  <th class="num">Leído sesión</th>
+                  <th class="num">Escrito sesión</th>
+                  <th class="num">Parar</th>
+                </tr>
+              </thead>
+              <tbody id="disk-tbody">
+                <tr><td colspan="6" class="empty">Midiendo I/O de disco...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 6: CLIPBOARD VAULT -->
+      <section class="tab-panel" id="tab-clipboard">
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h2>ClipboardVault — Portapapeles seguro</h2>
+              <span class="panel-note">Detecta contraseñas, API keys, JWT, IBAN o DNI y los borra automáticamente a los 30s</span>
+            </div>
+            <div class="filter-inline">
+              <label class="check">
+                <input type="checkbox" id="chk-clip-autowipe" checked />
+                <span>Autoborrar secretos (30s)</span>
+              </label>
+              <button type="button" class="btn-chip danger" id="btn-clip-wipe">Vaciar ahora</button>
+              <button type="button" class="btn-chip" id="btn-clip-clear-hist">Limpiar historial</button>
+            </div>
+          </div>
+
+          <div class="wipe-banner" id="clip-wipe-banner" hidden></div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Tipo</th>
+                  <th>Vista previa (secretos enmascarados)</th>
+                  <th>Longitud</th>
+                  <th class="num">Acciones</th>
+                </tr>
+              </thead>
+              <tbody id="clip-tbody">
+                <tr><td colspan="4" class="empty">Copia cualquier texto para analizarlo en tiempo real.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 7: FOLDER GUARD -->
+      <section class="tab-panel" id="tab-guard">
+        <div class="settings-grid">
+          <div class="panel">
+            <div class="panel-head">
+              <div>
+                <h2>FolderGuard — Trampa anti-ransomware (Honeypot)</h2>
+                <span class="panel-note">Coloca archivos cebo ocultos y vigila si algún proceso intenta tocarlos o cifrarlos</span>
+              </div>
+            </div>
+
+            <div class="guard-controls">
+              <div class="guard-status" id="guard-status-text">Desarmado</div>
+              <div class="deep-actions">
+                <button type="button" class="btn-primary" id="btn-guard-toggle">Armar trampa</button>
+                <button type="button" class="btn-chip" id="btn-guard-simulate">Simular alerta</button>
+                <button type="button" class="btn-chip" id="btn-guard-clear">Limpiar alertas</button>
+              </div>
+              <div class="guard-folders" id="guard-folders-list"></div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <div>
+                <h2>Alertas de modificación en archivos cebo</h2>
+                <span class="panel-note">Muestra qué carpeta fue tocada y los procesos que escribían en disco en ese instante</span>
+              </div>
+            </div>
+            <div id="guard-alerts-list" class="block-list">
+              <span class="muted">Sin alertas registradas.</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 8: PORT SENTINEL -->
+      <section class="tab-panel" id="tab-sensors">
+        <div class="workspace-grid">
+          <div class="panel">
+            <div class="panel-head">
+              <div>
+                <h2>PortSentinel — Acceso a Micrófono, Cámara y Ubicación</h2>
+                <span class="panel-note">Registro real de Windows (CapabilityAccessManager) con apps activas ahora y últimas horas</span>
+              </div>
+              <button type="button" class="btn-chip" id="btn-rescan-sensors">Actualizar</button>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Sensor</th>
+                    <th>Aplicación</th>
+                    <th>Estado</th>
+                    <th>Último uso</th>
+                  </tr>
+                </thead>
+                <tbody id="sensors-tbody">
+                  <tr><td colspan="4" class="empty">Consultando historial de sensores...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <div>
+                <h2>Dispositivos USB y eventos recientes</h2>
+                <span class="panel-note">Detecta conexiones nuevas (incluidos teclados HID / posibles BadUSB)</span>
+              </div>
+            </div>
+            <div id="usb-events-list" class="block-list" style="margin-bottom: 14px;"></div>
+            <div class="deep-heading" style="margin-bottom: 8px;">Periféricos presentes ahora</div>
+            <div id="usb-devices-list" class="block-list">
+              <span class="muted">Escaneando USB/HID...</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 9: BLOQUEOS -->
+      <section class="tab-panel" id="tab-blocks">
+        <div class="settings-grid">
+          <div class="panel">
+            <div class="panel-head">
+              <div>
+                <h2>Dominios bloqueados (hosts)</h2>
+                <span class="panel-note">Redirige a 0.0.0.0 en Windows (requiere UAC)</span>
+              </div>
+            </div>
+
+            <form id="block-domain-form" class="inline-form">
+              <input type="text" id="input-block-domain" placeholder="ej. telemetry.example.com" />
+              <button type="submit" class="btn-primary">Bloquear</button>
+            </form>
+
+            <div class="block-list" id="blocked-domains-list">
+              <span class="muted">No hay dominios bloqueados.</span>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <div>
+                <h2>Aplicaciones bloqueadas (Firewall)</h2>
+                <span class="panel-note">Regla saliente en Windows Defender Firewall</span>
+              </div>
+            </div>
+
+            <div class="block-list" id="blocked-procs-list">
+              <span class="muted">No hay aplicaciones bloqueadas.</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- MODAL AJUSTES Y LICENCIA -->
+  <div class="modal-backdrop" id="settings-modal" hidden>
+    <div class="modal-card">
+      <div class="panel-head">
+        <div>
+          <h2>Ajustes y Licencia</h2>
+          <span class="panel-note" id="license-status-badge">Edición: Evaluación</span>
+        </div>
+        <button type="button" class="btn-chip" id="btn-close-settings">Cerrar</button>
+      </div>
+
+      <div class="form-stack">
+        <label class="check">
+          <input type="checkbox" id="set-minimize-tray" />
+          <span>Minimizar a la bandeja del sistema al cerrar (protección 24/7)</span>
+        </label>
+        <label class="check">
+          <input type="checkbox" id="set-start-windows" />
+          <span>Arrancar automáticamente con Windows</span>
+        </label>
+        <label class="check">
+          <input type="checkbox" id="set-autoarm-guard" />
+          <span>Armar trampa anti-ransomware (FolderGuard) al abrir SnapAudit</span>
+        </label>
+        <div class="field-row two">
+          <label class="check">
+            <input type="checkbox" id="set-clip-wipe" />
+            <span>Autoborrar secretos del portapapeles</span>
+          </label>
+          <div class="field">
+            <label for="set-clip-seconds">Segundos antes de borrar</label>
+            <input type="number" id="set-clip-seconds" min="5" max="300" value="30" />
+          </div>
+        </div>
+
+        <div class="deep-section">
+          <span class="deep-heading">Exportar auditoría completa</span>
+          <div class="deep-actions">
+            <button type="button" class="btn-chip" id="btn-modal-export-html">Guardar informe HTML</button>
+            <button type="button" class="btn-chip" id="btn-modal-export-json">Guardar datos JSON</button>
+          </div>
+        </div>
+
+        <div class="deep-section">
+          <span class="deep-heading">Activación de licencia</span>
+          <div class="inline-form">
+            <input type="text" id="set-license-key" placeholder="SNAP-XXXX-XXXX-XXXX" />
+            <button type="button" class="btn-primary" id="btn-save-settings">Guardar</button>
+          </div>
+          <span class="muted" id="license-msg">Introduce tu clave de licencia Pro o deja vacío para modo Evaluación.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="../../node_modules/d3-array/dist/d3-array.min.js"></script>
+  <script src="../../node_modules/d3-geo/dist/d3-geo.min.js"></script>
+  <script src="../../node_modules/topojson-client/dist/topojson-client.min.js"></script>
+  <script src="worldMap.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
