@@ -161,6 +161,8 @@ function execAsync(cmd, args, timeout = 3500) {
   });
 }
 
+const { queryPs } = require('./psWorker');
+
 // Cache static file version metadata (CompanyName, FileDescription) by exe path
 const versionInfoCache = new Map();
 
@@ -203,14 +205,7 @@ $out = foreach ($p in $procs) {
 $out | ConvertTo-Json -Compress -Depth 4
 `;
 
-  const encoded = Buffer.from(psScript, 'utf16le').toString('base64');
-  const raw = await execAsync('powershell.exe', [
-    '-NoProfile',
-    '-ExecutionPolicy',
-    'Bypass',
-    '-EncodedCommand',
-    encoded,
-  ], 4500);
+  const raw = await queryPs(psScript, 4500);
 
   const map = new Map();
   if (!raw.trim()) return map;

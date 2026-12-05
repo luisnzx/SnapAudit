@@ -1,23 +1,10 @@
 const { execFile } = require('child_process');
 const os = require('os');
 const path = require('path');
+const { queryPs } = require('./psWorker');
 
 function execPs(script, timeout = 5000) {
-  return new Promise((resolve) => {
-    const encoded = Buffer.from(script, 'utf16le').toString('base64');
-    execFile(
-      'powershell.exe',
-      ['-NoProfile', '-ExecutionPolicy', 'Bypass', '-EncodedCommand', encoded],
-      { timeout, maxBuffer: 6 * 1024 * 1024 },
-      (err, stdout) => {
-        if (err) {
-          resolve('');
-          return;
-        }
-        resolve(stdout || '');
-      }
-    );
-  });
+  return queryPs(script, timeout);
 }
 
 class DiskPulseMonitor {

@@ -12,6 +12,7 @@ const { ClipboardVault } = require('./engine/clipboardVault');
 const { FolderGuard } = require('./engine/folderGuard');
 const { PortSentinel } = require('./engine/portSentinel');
 const { SettingsStore } = require('./engine/settingsStore');
+const { shutdownPsWorker } = require('./engine/psWorker');
 const { calculatePrivacyScore, generateHtmlReport } = require('./engine/reportExporter');
 
 let mainWindow = null;
@@ -527,6 +528,7 @@ app.whenReady().then(async () => {
 app.on('before-quit', () => {
   isQuitting = true;
   folderGuard?.disarm();
+  shutdownPsWorker();
 });
 
 app.on('window-all-closed', () => {
