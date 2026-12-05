@@ -2,32 +2,29 @@
 
 **English** | [Español](README.es.md)
 
-Local privacy, network, persistence, and security inspector for Windows 10/11 built with Electron.
+Local Windows 10/11 network, startup, disk I/O, and hardware access inspector built with Electron.
 
-![SnapAudit - Apps & Deep Analysis](assets/screenshot_apps.jpg)
-![SnapAudit - Global Connection Map](assets/screenshot_map.jpg)
+![SnapAudit - Apps](assets/screenshot_apps.jpg)
+![SnapAudit - Map](assets/screenshot_map.jpg)
 
-## Modules Included
-- **Apps & Deep Analysis:** Splits traffic into `Internet`, `Localhost (IPC)`, `Local Network (LAN)`, and `Listening Ports`; identifies hidden `svchost.exe` services, publisher, `.exe` path, and command line.
-- **Global Connection Map (`Natural Earth 50m`):** Interactive geodesic arcs with zoom, ISP/company attribution, traffic purpose, and 1-click firewall blocking.
-- **PhantomStartup:** Audits Registry (`Run`/`RunOnce`), Startup folders, Scheduled Tasks, and third-party services.
-- **DiskPulse:** Real-time per-process disk read/write monitor, drive health, and large folder analyzer.
-- **ClipboardVault:** Detects sensitive secrets (API keys, JWT, IBAN, IDs, cards, passwords) with configurable auto-clear and table-to-JSON conversion.
-- **FolderGuard:** Local honeypot trap with hidden decoy files and instant capture of writer processes.
-- **PortSentinel:** Logs microphone, camera, and location accesses (`CapabilityAccessManager`) and monitors USB/HID devices.
-- **Reports & System Tray:** `0–100` privacy health score, `.html`/`.json` report export, system tray, and Windows startup option.
+## Modules
 
-## Commands
+- **Apps & Sockets:** Groups active sockets by `Internet`, `Localhost`, `LAN`, and `Listening` per process, resolving `svchost.exe` hosted services, publisher, binary path, and command line.
+- **Connection Map:** Interactive world map (`world-atlas` 50m) with zoom/pan, ASN/org lookup, and per-domain (`hosts`) or per-app (Windows Firewall) blocking.
+- **PhantomStartup:** Audits `Run`/`RunOnce` registry keys, Startup folders, scheduled tasks, and third-party services.
+- **DiskPulse:** Tracks per-process disk read/write rates, drive health, and large folders.
+- **ClipboardVault:** Masks secrets (API keys, JWTs, IBANs, card numbers) in clipboard history with optional auto-wipe.
+- **FolderGuard:** Places hidden decoy files in user folders to catch unexpected disk writes.
+- **PortSentinel:** Reads Windows `CapabilityAccessManager` history for mic, camera, and location access, plus connected USB/HID devices.
+
+## Run
+
 ```powershell
-npm install      # Install dependencies
-npm start        # Launch the app in development mode
-npm test         # Run unit test suite
-npm run build    # Build packaged distribution in dist/
+npm install
+npm start
+npm test
 ```
 
-## Offline License Generation
-SnapAudit includes offline license key validation in `src/engine/settingsStore.js` (`SNAP-XXXX-XXXX-CCCC`):
-```powershell
-node -e "const { generateLicenseKey } = require('./src/engine/settingsStore'); console.log(generateLicenseKey('CLIENT01'));"
-```
-You can connect this generator to **LemonSqueezy**, **Gumroad**, or **Stripe** webhooks to deliver keys automatically.
+## License
+
+[MIT](LICENSE)
