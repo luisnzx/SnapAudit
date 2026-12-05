@@ -168,7 +168,7 @@ if ($p -and $p.Path) {
     }
 
     const directOk = await new Promise((resolve) => {
-      execFile('taskkill', ['/PID', String(numPid), '/F'], { timeout: 4000 }, (err) => {
+      execFile('taskkill', ['/PID', String(numPid), '/T', '/F'], { timeout: 4000 }, (err) => {
         resolve(!err);
       });
     });

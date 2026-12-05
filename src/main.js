@@ -411,7 +411,16 @@ app.whenReady().then(async () => {
   ipcMain.handle('snapaudit:unblock-domain', (_e, domain) => blockManager.unblockDomain(domain));
   ipcMain.handle('snapaudit:block-process', (_e, name) => blockManager.blockProcess(name));
   ipcMain.handle('snapaudit:unblock-process', (_e, name) => blockManager.unblockProcess(name));
-  ipcMain.handle('snapaudit:kill-process', (_e, pid) => blockManager.killProcess(pid));
+  ipcMain.handle('snapaudit:kill-process', async (_e, pid) => {
+    const res = await blockManager.killProcess(pid);
+    if (res?.ok && mainWindow && !mainWindow.isDestroyed()) {
+      try {
+        const snap = await collectSnapshot();
+        mainWindow.webContents.send('snapaudit:tick', snap);
+      } catch {}
+    }
+    return res;
+  });
 
   // 1. PhantomStartup IPCs
   ipcMain.handle('snapaudit:scan-startup', () => scanStartupItems());
