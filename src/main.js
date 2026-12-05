@@ -27,7 +27,8 @@ let settingsStore = null;
 let lastSnapshot = null;
 
 // Optimización Electron: limitar heap V8, desactivar GPU innecesaria y evitar instancias duplicadas
-app.commandLine.appendSwitch('js-flags', '--max-old-space-size=128');
+app.commandLine.appendSwitch('js-flags', '--max-old-space-size=96');
+app.commandLine.appendSwitch('renderer-process-limit', '1');
 app.disableHardwareAcceleration();
 
 if (!app.requestSingleInstanceLock()) {
