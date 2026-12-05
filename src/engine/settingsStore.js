@@ -4,7 +4,7 @@ const crypto = require('crypto');
 
 const DEFAULT_SETTINGS = {
   language: 'en',
-  minimizeToTray: true,
+  minimizeToTray: false,
   startWithWindows: false,
   autoArmFolderGuard: false,
   clipboardAutoWipe: true,
