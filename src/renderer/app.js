@@ -68,6 +68,15 @@ const SNAP_I18N = {
     grp_lan: 'Local Network / Multicast',
     grp_listen: 'Listening Ports',
     health: 'Health',
+    sub_hidden: 'hidden / background',
+    sub_countries: 'destination countries',
+    sub_listen: 'listening',
+    proc_hidden_desc: 'Hidden / background process (no visible window)',
+    proc_sub_desc: 'Subprocess of visible app',
+    proc_vis_desc: 'Active window',
+    no_hidden_ind: 'No significant hidden indicators.',
+    none: 'None',
+    listening_tag: 'listening',
     action_ok: 'Action applied successfully',
     action_err: 'Operation failed or UAC cancelled',
   },
@@ -128,6 +137,15 @@ const SNAP_I18N = {
     grp_lan: 'Red local / Multicast',
     grp_listen: 'Puertos abiertos a la escucha',
     health: 'Salud',
+    sub_hidden: 'ocultos / 2º plano',
+    sub_countries: 'países destino',
+    sub_listen: 'escucha',
+    proc_hidden_desc: 'Proceso oculto / en segundo plano (sin ventana visible)',
+    proc_sub_desc: 'Subproceso de app visible',
+    proc_vis_desc: 'Ventana activa',
+    no_hidden_ind: 'Sin indicadores ocultos relevantes.',
+    none: 'Ninguno',
+    listening_tag: 'escuchando',
     action_ok: 'Acción aplicada correctamente',
     action_err: 'Operación fallida o UAC cancelado',
   },
@@ -188,6 +206,15 @@ const SNAP_I18N = {
     grp_lan: 'Локальная сеть / Multicast',
     grp_listen: 'Открытые порты',
     health: 'Защита',
+    sub_hidden: 'скрытых / фон',
+    sub_countries: 'стран назначения',
+    sub_listen: 'слушает',
+    proc_hidden_desc: 'Скрытый / фоновый процесс (без окна)',
+    proc_sub_desc: 'Подпроцесс видимого приложения',
+    proc_vis_desc: 'Активное окно',
+    no_hidden_ind: 'Скрытых угроз не обнаружено.',
+    none: 'Нет',
+    listening_tag: 'слушает',
     action_ok: 'Действие выполнено',
     action_err: 'Ошибка или отмена UAC',
   },
@@ -248,6 +275,15 @@ const SNAP_I18N = {
     grp_lan: '局域网 / 组播',
     grp_listen: '监听端口',
     health: '健康度',
+    sub_hidden: '个隐藏 / 后台',
+    sub_countries: '个目标国家',
+    sub_listen: '个监听',
+    proc_hidden_desc: '隐藏 / 后台进程（无可见窗口）',
+    proc_sub_desc: '可见应用的子进程',
+    proc_vis_desc: '活动窗口',
+    no_hidden_ind: '未发现明显隐藏行为。',
+    none: '无',
+    listening_tag: '监听中',
     action_ok: '操作已成功应用',
     action_err: '操作失败或已取消 UAC',
   },
@@ -420,22 +456,22 @@ function renderDeepAnalysis(snap) {
   titleEl.textContent = `${proc.processName} (PID ${proc.pid})`;
   subEl.textContent =
     proc.visibility === 'hidden'
-      ? 'Proceso oculto / en segundo plano (sin ventana visible)'
+      ? tSnap('proc_hidden_desc')
       : proc.visibility === 'subprocess'
-      ? `Subproceso de app visible (${proc.windowTitle || proc.processName})`
-      : `Ventana activa: ${proc.windowTitle || 'Visible'}`;
+      ? `${tSnap('proc_sub_desc')} (${proc.windowTitle || proc.processName})`
+      : `${tSnap('proc_vis_desc')}: ${proc.windowTitle || tSnap('state_visible')}`;
 
   const indicatorsHtml =
     proc.analysis.hiddenIndicators.length > 0
       ? `<ul class="indicator-list">${proc.analysis.hiddenIndicators
           .map((i) => `<li>${escapeHtml(i)}</li>`)
           .join('')}</ul>`
-      : '<span class="muted">Sin indicadores ocultos relevantes.</span>';
+      : `<span class="muted">${tSnap('no_hidden_ind')}</span>`;
 
   const svcsText =
     proc.services.length > 0
       ? proc.services.map((s) => `${s.name} (${s.displayName})`).join(', ')
-      : 'Ninguno';
+      : tSnap('none');
 
   const byScope = {
     external: proc.connections.filter((c) => c.scope === 'external'),
@@ -455,7 +491,7 @@ function renderDeepAnalysis(snap) {
           const dest = c.hostname || c.remoteIp;
           label = `${dest}:${c.remotePort} · ${c.org || ''} (${c.country || '—'})`;
         } else if (scope === 'listening') {
-          label = `${c.proto} ${c.localIp}:${c.localPort} (escuchando)`;
+          label = `${c.proto} ${c.localIp}:${c.localPort} (${tSnap('listening_tag')})`;
         } else {
           label = `${c.proto} ${c.localIp}:${c.localPort} → ${c.remoteIp}:${c.remotePort}`;
         }
@@ -1056,12 +1092,12 @@ async function loadSensors() {
 function render(snap) {
   latestSnap = snap;
   document.getElementById('m-apps').textContent = snap.summary.activeApps;
-  document.getElementById('m-hidden-sub').textContent = `${snap.summary.hiddenApps} ocultos / 2º plano`;
+  document.getElementById('m-hidden-sub').textContent = `${snap.summary.hiddenApps} ${tSnap('sub_hidden')}`;
   document.getElementById('m-ext').textContent = snap.summary.totalExternal;
-  document.getElementById('m-countries-sub').textContent = `${snap.summary.countriesCount} países destino`;
+  document.getElementById('m-countries-sub').textContent = `${snap.summary.countriesCount} ${tSnap('sub_countries')}`;
   document.getElementById('m-local').textContent = snap.summary.totalLocal;
   document.getElementById('m-local-breakdown').textContent =
-    `${snap.summary.totalLoopback} IPC · ${snap.summary.totalLan} LAN · ${snap.summary.totalListening} escucha`;
+    `${snap.summary.totalLoopback} IPC · ${snap.summary.totalLan} LAN · ${snap.summary.totalListening} ${tSnap('sub_listen')}`;
   document.getElementById('m-telemetry').textContent = snap.summary.telemetryCount;
 
   renderApps(snap);
@@ -1075,7 +1111,7 @@ function render(snap) {
   if (snap.privacyScore) {
     const sc = snap.privacyScore.score;
     const pill = document.getElementById('privacy-score-pill');
-    pill.textContent = `Salud: ${sc}/100`;
+    pill.textContent = `${tSnap('health')}: ${sc}/100`;
     pill.title = snap.privacyScore.findings.join('\n') || 'Sin incidencias detectadas';
     pill.className = `score-pill ${sc >= 85 ? 'good' : sc >= 65 ? 'warn' : 'bad'}`;
   }
