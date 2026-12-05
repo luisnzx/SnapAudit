@@ -39,24 +39,24 @@
     <main class="main">
       <div class="metrics-strip">
         <div class="metric">
-          <span class="metric-label">Procesos con red</span>
+          <span class="metric-label" data-i18n="m_procs">Network processes</span>
           <strong class="metric-value" id="m-apps">--</strong>
-          <span class="metric-sub" id="m-hidden-sub">-- ocultos / 2º plano</span>
+          <span class="metric-sub" id="m-hidden-sub">-- hidden / background</span>
         </div>
         <div class="metric">
-          <span class="metric-label">Saliente a Internet</span>
+          <span class="metric-label" data-i18n="m_ext">Outbound Internet</span>
           <strong class="metric-value" id="m-ext">--</strong>
-          <span class="metric-sub" id="m-countries-sub">-- países destino</span>
+          <span class="metric-sub" id="m-countries-sub">-- destination countries</span>
         </div>
         <div class="metric">
-          <span class="metric-label">Local / LAN / Escucha</span>
+          <span class="metric-label" data-i18n="m_local">Local / LAN / Listening</span>
           <strong class="metric-value" id="m-local">--</strong>
-          <span class="metric-sub" id="m-local-breakdown">-- IPC · -- LAN · -- escucha</span>
+          <span class="metric-sub" id="m-local-breakdown">-- IPC · -- LAN · -- listening</span>
         </div>
         <div class="metric">
-          <span class="metric-label">Posible telemetría</span>
+          <span class="metric-label" data-i18n="m_telem">Possible telemetry</span>
           <strong class="metric-value" id="m-telemetry">--</strong>
-          <span class="metric-sub">Dominios de métricas/tracking</span>
+          <span class="metric-sub" data-i18n="m_telem_sub">Metrics &amp; tracking domains</span>
         </div>
       </div>
 
@@ -68,15 +68,15 @@
           <div class="panel">
             <div class="panel-head">
               <div>
-                <h2>Todos los orígenes de tráfico</h2>
-                <span class="panel-note">Separados por proceso, PID y servicio interno (incluidos ocultos)</span>
+                <h2 data-i18n="apps_title">All traffic sources</h2>
+                <span class="panel-note" data-i18n="apps_note">Separated by process, PID, and internal service (including hidden)</span>
               </div>
               <div class="filter-inline">
                 <label class="check">
                   <input type="checkbox" id="chk-apps-hidden" />
-                  <span>Solo ocultos</span>
+                  <span data-i18n="chk_hidden">Hidden only</span>
                 </label>
-                <input type="search" id="app-search" class="search-input" placeholder="Filtrar proceso o servicio..." />
+                <input type="search" id="app-search" class="search-input" placeholder="Filter process or service..." />
               </div>
             </div>
 
@@ -84,16 +84,16 @@
               <table>
                 <thead>
                   <tr>
-                    <th>Origen (App / Servicio)</th>
-                    <th>Estado</th>
-                    <th class="num">Internet</th>
-                    <th class="num">Local</th>
-                    <th class="num">Escucha</th>
+                    <th data-i18n="col_origin">Source (App / Service)</th>
+                    <th data-i18n="col_state">State</th>
+                    <th class="num" data-i18n="col_internet">Internet</th>
+                    <th class="num" data-i18n="col_local">Local</th>
+                    <th class="num" data-i18n="col_listen">Listening</th>
                     <th class="num">I/O</th>
                   </tr>
                 </thead>
                 <tbody id="apps-tbody">
-                  <tr><td colspan="6" class="empty">Escaneando procesos y sockets...</td></tr>
+                  <tr><td colspan="6" class="empty" data-i18n="scanning">Scanning processes and sockets...</td></tr>
                 </tbody>
               </table>
             </div>
@@ -102,12 +102,12 @@
           <div class="panel deep-panel" id="deep-analysis-panel">
             <div class="panel-head">
               <div>
-                <h2 id="deep-title">Análisis en extensión</h2>
-                <span class="panel-note" id="deep-subtitle">Selecciona cualquier proceso o servicio de la izquierda</span>
+                <h2 id="deep-title" data-i18n="deep_title">Deep Analysis</h2>
+                <span class="panel-note" id="deep-subtitle" data-i18n="deep_sub">Select any process or service on the left</span>
               </div>
             </div>
             <div id="deep-body" class="deep-body">
-              <span class="muted">Haz clic en un proceso para ver qué hace, qué servicios ocultos aloja, su línea de comandos, todo lo que trafica por origen y opciones para pararlo.</span>
+              <span class="muted" data-i18n="deep_empty">Click a process to inspect what it does, hidden services, command line, traffic by origin, and stop options.</span>
             </div>
           </div>
         </div>

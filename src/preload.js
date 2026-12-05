@@ -10,6 +10,7 @@ contextBridge.exposeInMainWorld('snapauditAPI', {
   blockProcess: (procName) => ipcRenderer.invoke('snapaudit:block-process', procName),
   unblockProcess: (procName) => ipcRenderer.invoke('snapaudit:unblock-process', procName),
   killProcess: (pid) => ipcRenderer.invoke('snapaudit:kill-process', pid),
+  killApp: (procName) => ipcRenderer.invoke('snapaudit:kill-app', procName),
 
   // 1. PhantomStartup
   scanStartup: () => ipcRenderer.invoke('snapaudit:scan-startup'),

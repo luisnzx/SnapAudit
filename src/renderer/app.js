@@ -29,6 +29,47 @@ const SNAP_I18N = {
     set_tray: 'Minimize to system tray on close (24/7 protection)',
     set_startup: 'Start automatically with Windows',
     set_guard: 'Arm anti-ransomware trap (FolderGuard) on startup',
+    m_procs: 'Network processes',
+    m_ext: 'Outbound Internet',
+    m_local: 'Local / LAN / Listening',
+    m_telem: 'Possible telemetry',
+    m_telem_sub: 'Metrics & tracking domains',
+    apps_title: 'All traffic sources',
+    apps_note: 'Separated by process, PID, and internal service (including hidden)',
+    chk_hidden: 'Hidden only',
+    col_origin: 'Source (App / Service)',
+    col_state: 'State',
+    col_internet: 'Internet',
+    col_local: 'Local',
+    col_listen: 'Listening',
+    scanning: 'Scanning processes and sockets...',
+    deep_title: 'Deep Analysis',
+    deep_sub: 'Select any process or service on the left',
+    deep_empty: 'Click a process to inspect what it does, hidden services, command line, traffic by origin, and stop options.',
+    state_hidden: 'Hidden',
+    state_sub: 'Subprocess',
+    state_visible: 'Visible',
+    sec_what: 'What this app does',
+    publisher: 'Publisher',
+    launched_by: 'Launched by',
+    services: 'Services',
+    io_act: 'I/O Activity',
+    exe_path: 'Exe Path',
+    view_cmd: 'View command line',
+    sec_hidden: 'Hidden behavior & network surface',
+    sec_traffic: 'All traffic by origin',
+    sec_stop: 'Stop options',
+    fw_allow: 'Allow outbound (Firewall)',
+    fw_block: 'Block outbound (Firewall)',
+    kill_pid: 'Kill Process',
+    kill_app: 'Kill Entire App',
+    grp_ext: 'Outbound Internet',
+    grp_local: 'Localhost / Internal IPC',
+    grp_lan: 'Local Network / Multicast',
+    grp_listen: 'Listening Ports',
+    health: 'Health',
+    action_ok: 'Action applied successfully',
+    action_err: 'Operation failed or UAC cancelled',
   },
   es: {
     tab_apps: 'Apps',
@@ -48,6 +89,47 @@ const SNAP_I18N = {
     set_tray: 'Minimizar a la bandeja del sistema al cerrar (protección 24/7)',
     set_startup: 'Arrancar automáticamente con Windows',
     set_guard: 'Armar trampa anti-ransomware (FolderGuard) al abrir SnapAudit',
+    m_procs: 'Procesos con red',
+    m_ext: 'Saliente a Internet',
+    m_local: 'Local / LAN / Escucha',
+    m_telem: 'Posible telemetría',
+    m_telem_sub: 'Dominios de métricas/tracking',
+    apps_title: 'Todos los orígenes de tráfico',
+    apps_note: 'Separados por proceso, PID y servicio interno (incluidos ocultos)',
+    chk_hidden: 'Solo ocultos',
+    col_origin: 'Origen (App / Servicio)',
+    col_state: 'Estado',
+    col_internet: 'Internet',
+    col_local: 'Local',
+    col_listen: 'Escucha',
+    scanning: 'Escaneando procesos y sockets...',
+    deep_title: 'Análisis en extensión',
+    deep_sub: 'Selecciona cualquier proceso o servicio de la izquierda',
+    deep_empty: 'Haz clic en un proceso para ver qué hace, qué servicios ocultos aloja, línea de comandos y opciones para pararlo.',
+    state_hidden: 'Oculta',
+    state_sub: 'Subproceso',
+    state_visible: 'Visible',
+    sec_what: 'Qué hace esta aplicación',
+    publisher: 'Fabricante',
+    launched_by: 'Lanzado por',
+    services: 'Servicios',
+    io_act: 'Actividad I/O',
+    exe_path: 'Ruta .exe',
+    view_cmd: 'Ver línea de comandos',
+    sec_hidden: 'Comportamiento oculto y superficie de red',
+    sec_traffic: 'Todo su tráfico separado por origen',
+    sec_stop: 'Opciones para pararlo',
+    fw_allow: 'Permitir salida (Firewall)',
+    fw_block: 'Bloquear salida (Firewall)',
+    kill_pid: 'Terminar proceso',
+    kill_app: 'Cerrar toda la app',
+    grp_ext: 'Salida a Internet',
+    grp_local: 'Localhost / IPC interno',
+    grp_lan: 'Red local / Multicast',
+    grp_listen: 'Puertos abiertos a la escucha',
+    health: 'Salud',
+    action_ok: 'Acción aplicada correctamente',
+    action_err: 'Operación fallida o UAC cancelado',
   },
   ru: {
     tab_apps: 'Приложения',
@@ -67,6 +149,47 @@ const SNAP_I18N = {
     set_tray: 'Сворачивать в трей при закрытии (защита 24/7)',
     set_startup: 'Запускать автоматически с Windows',
     set_guard: 'Включать анти-шифровальщик (FolderGuard) при запуске',
+    m_procs: 'Сетевые процессы',
+    m_ext: 'Исходящий интернет',
+    m_local: 'Локально / LAN / Порты',
+    m_telem: 'Возможная телеметрия',
+    m_telem_sub: 'Домены метрик и трекинга',
+    apps_title: 'Все источники трафика',
+    apps_note: 'По процессу, PID и внутренней службе (включая скрытые)',
+    chk_hidden: 'Только скрытые',
+    col_origin: 'Источник (Приложение)',
+    col_state: 'Статус',
+    col_internet: 'Интернет',
+    col_local: 'Локально',
+    col_listen: 'Слушает',
+    scanning: 'Сканирование процессов и сокетов...',
+    deep_title: 'Глубокий анализ',
+    deep_sub: 'Выберите процесс или службу слева',
+    deep_empty: 'Нажмите на процесс для просмотра деталей, скрытых служб, трафика и блокировки.',
+    state_hidden: 'Скрыт',
+    state_sub: 'Подпроцесс',
+    state_visible: 'Видим',
+    sec_what: 'Что делает приложение',
+    publisher: 'Издатель',
+    launched_by: 'Запущен из',
+    services: 'Службы',
+    io_act: 'Активность I/O',
+    exe_path: 'Путь .exe',
+    view_cmd: 'Командная строка',
+    sec_hidden: 'Скрытое поведение и сеть',
+    sec_traffic: 'Весь трафик по источникам',
+    sec_stop: 'Управление процессом',
+    fw_allow: 'Разрешить сеть (Firewall)',
+    fw_block: 'Заблокировать сеть (Firewall)',
+    kill_pid: 'Завершить PID',
+    kill_app: 'Закрыть всё приложение',
+    grp_ext: 'Исходящий интернет',
+    grp_local: 'Localhost / IPC',
+    grp_lan: 'Локальная сеть / Multicast',
+    grp_listen: 'Открытые порты',
+    health: 'Защита',
+    action_ok: 'Действие выполнено',
+    action_err: 'Ошибка или отмена UAC',
   },
   zh: {
     tab_apps: '应用',
@@ -86,8 +209,53 @@ const SNAP_I18N = {
     set_tray: '关闭时最小化到系统托盘 (24/7 保护)',
     set_startup: '随 Windows 自动启动',
     set_guard: '启动时自动启用防勒索陷阱 (FolderGuard)',
+    m_procs: '联网进程',
+    m_ext: '外部互联网连接',
+    m_local: '本地 / 局域网 / 监听',
+    m_telem: '疑似遥测',
+    m_telem_sub: '统计与追踪域名',
+    apps_title: '所有流量来源',
+    apps_note: '按进程、PID 和内部服务区分（含后台隐藏进程）',
+    chk_hidden: '仅隐藏进程',
+    col_origin: '来源 (应用 / 服务)',
+    col_state: '状态',
+    col_internet: '互联网',
+    col_local: '本地',
+    col_listen: '监听',
+    scanning: '正在扫描进程和端口...',
+    deep_title: '深度分析',
+    deep_sub: '在左侧选择任意进程或服务',
+    deep_empty: '点击进程可查看功能、隐藏服务、命令行、流量分布及拦截选项。',
+    state_hidden: '隐藏',
+    state_sub: '子进程',
+    state_visible: '可见',
+    sec_what: '应用功能',
+    publisher: '发布者',
+    launched_by: '父进程',
+    services: '服务',
+    io_act: 'I/O 活动',
+    exe_path: '可执行路径',
+    view_cmd: '查看命令行',
+    sec_hidden: '隐藏行为与网络暴露面',
+    sec_traffic: '按来源分类的流量',
+    sec_stop: '停止与拦截选项',
+    fw_allow: '允许联网 (防火墙)',
+    fw_block: '阻止联网 (防火墙)',
+    kill_pid: '结束进程',
+    kill_app: '关闭整个应用',
+    grp_ext: '外部互联网',
+    grp_local: '本地回环 / IPC',
+    grp_lan: '局域网 / 组播',
+    grp_listen: '监听端口',
+    health: '健康度',
+    action_ok: '操作已成功应用',
+    action_err: '操作失败或已取消 UAC',
   },
 };
+
+function tSnap(key) {
+  return (SNAP_I18N[snapLang] && SNAP_I18N[snapLang][key]) || SNAP_I18N.en[key] || key;
+}
 
 function applySnapLanguage(lang) {
   snapLang = SNAP_I18N[lang] ? lang : 'en';
@@ -200,10 +368,10 @@ function renderApps(snap) {
       const localSum = p.counts.loopback + p.counts.lan;
       const stateBadge =
         p.visibility === 'hidden'
-          ? '<span class="tag hidden-proc">Oculta</span>'
+          ? `<span class="tag hidden-proc">${tSnap('state_hidden')}</span>`
           : p.visibility === 'subprocess'
-          ? '<span class="tag cloud">Subproceso</span>'
-          : '<span class="tag visible-proc">Visible</span>';
+          ? `<span class="tag cloud">${tSnap('state_sub')}</span>`
+          : `<span class="tag visible-proc">${tSnap('state_visible')}</span>`;
       const svcSub =
         p.services.length > 0
           ? `<div class="muted">${escapeHtml(p.services.map((s) => s.name).join(', '))}</div>`
@@ -324,16 +492,16 @@ function renderDeepAnalysis(snap) {
 
   bodyEl.innerHTML = `
     <div class="deep-section">
-      <span class="deep-heading">Qué hace esta aplicación</span>
+      <span class="deep-heading">${tSnap('sec_what')}</span>
       <div>${escapeHtml(proc.analysis.roleSummary)}</div>
-      <div class="deep-kv"><span>Fabricante</span><span>${escapeHtml(proc.company || 'No especificado')}</span></div>
-      <div class="deep-kv"><span>Lanzado por</span><span>${escapeHtml(proc.parentName || 'Sistema')}</span></div>
-      <div class="deep-kv"><span>Servicios</span><span>${escapeHtml(svcsText)}</span></div>
-      <div class="deep-kv"><span>Actividad I/O</span><span>${formatBytesPerSec(proc.ioBytesPerSec)}</span></div>
-      ${proc.path ? `<div class="deep-kv"><span>Ruta .exe</span><span>${escapeHtml(proc.path)}</span></div>` : ''}
+      <div class="deep-kv"><span>${tSnap('publisher')}</span><span>${escapeHtml(proc.company || '—')}</span></div>
+      <div class="deep-kv"><span>${tSnap('launched_by')}</span><span>${escapeHtml(proc.parentName || 'System')}</span></div>
+      <div class="deep-kv"><span>${tSnap('services')}</span><span>${escapeHtml(svcsText)}</span></div>
+      <div class="deep-kv"><span>${tSnap('io_act')}</span><span>${formatBytesPerSec(proc.ioBytesPerSec)}</span></div>
+      ${proc.path ? `<div class="deep-kv"><span>${tSnap('exe_path')}</span><span>${escapeHtml(proc.path)}</span></div>` : ''}
       ${
         proc.cmd
-          ? `<details class="cmd-details"><summary>Ver línea de comandos</summary><div class="code-line">${escapeHtml(
+          ? `<details class="cmd-details"><summary>${tSnap('view_cmd')}</summary><div class="code-line">${escapeHtml(
               proc.cmd
             )}</div></details>`
           : ''
@@ -341,28 +509,31 @@ function renderDeepAnalysis(snap) {
     </div>
 
     <div class="deep-section">
-      <span class="deep-heading">Comportamiento oculto y superficie de red</span>
+      <span class="deep-heading">${tSnap('sec_hidden')}</span>
       ${indicatorsHtml}
     </div>
 
     <div class="deep-section">
-      <span class="deep-heading">Todo su tráfico separado por origen</span>
-      ${renderGroup('Salida a Internet', byScope.external, 'external')}
-      ${renderGroup('Localhost / IPC interno', byScope.loopback, 'loopback')}
-      ${renderGroup('Red local / Multicast', byScope.lan, 'lan')}
-      ${renderGroup('Puertos abiertos a la escucha', byScope.listening, 'listening')}
+      <span class="deep-heading">${tSnap('sec_traffic')}</span>
+      ${renderGroup(tSnap('grp_ext'), byScope.external, 'external')}
+      ${renderGroup(tSnap('grp_local'), byScope.loopback, 'loopback')}
+      ${renderGroup(tSnap('grp_lan'), byScope.lan, 'lan')}
+      ${renderGroup(tSnap('grp_listen'), byScope.listening, 'listening')}
     </div>
 
     <div class="deep-section">
-      <span class="deep-heading">Opciones para pararlo</span>
+      <span class="deep-heading">${tSnap('sec_stop')}</span>
       <div class="deep-actions">
         <button class="btn-chip ${isProcBlocked ? '' : 'danger'}" data-action="${
           isProcBlocked ? 'unblock-proc' : 'block-proc'
         }" data-name="${escapeHtml(proc.processName)}">
-          ${isProcBlocked ? 'Permitir salida (Firewall)' : 'Bloquear salida (Firewall)'}
+          ${isProcBlocked ? tSnap('fw_allow') : tSnap('fw_block')}
         </button>
         <button class="btn-chip danger" data-action="kill-proc" data-pid="${proc.pid}" data-name="${escapeHtml(proc.processName)}">
-          Terminar proceso (PID ${proc.pid})
+          ${tSnap('kill_pid')} (PID ${proc.pid})
+        </button>
+        <button class="btn-chip danger" data-action="kill-app" data-name="${escapeHtml(proc.processName)}">
+          ${tSnap('kill_app')} (${escapeHtml(proc.processName)})
         </button>
       </div>
     </div>
@@ -1110,14 +1281,13 @@ function bindEvents() {
       else if (action === 'block-proc') res = await window.snapauditAPI.blockProcess(btn.dataset.name);
       else if (action === 'unblock-proc') res = await window.snapauditAPI.unblockProcess(btn.dataset.name);
       else if (action === 'kill-proc') {
-        const name = btn.dataset.name || 'este proceso';
-        if (confirm(`¿Seguro que quieres terminar el proceso ${name} (PID ${btn.dataset.pid})?`)) {
-          res = await window.snapauditAPI.killProcess(btn.dataset.pid);
-        }
+        res = await window.snapauditAPI.killProcess(btn.dataset.pid);
+      } else if (action === 'kill-app') {
+        res = await window.snapauditAPI.killApp(btn.dataset.name);
       }
 
       if (res) {
-        showToast(res.ok ? 'Acción aplicada correctamente' : res.error || 'Operación cancelada');
+        showToast(res.ok ? tSnap('action_ok') : res.error || tSnap('action_err'));
         render(await window.snapauditAPI.getSnapshot());
       }
       return;

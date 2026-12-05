@@ -182,6 +182,24 @@ if ($p -and $p.Path) {
     }
     return { ok: true };
   }
+
+  async killAppByName(rawName) {
+    const lookupName = String(rawName || '').trim().replace(/[^a-zA-Z0-9 ._-]/g, '');
+    if (!lookupName) return { ok: false, error: 'Invalid process name' };
+
+    const directOk = await new Promise((resolve) => {
+      execFile('taskkill', ['/IM', lookupName, '/T', '/F'], { timeout: 5000 }, (err) => {
+        resolve(!err);
+      });
+    });
+    if (directOk) return { ok: true };
+
+    const elevatedOk = await runElevatedPowerShell(`taskkill /IM "${lookupName}" /T /F`);
+    if (!elevatedOk) {
+      return { ok: false, error: 'Could not terminate app (requires UAC or already closed)' };
+    }
+    return { ok: true };
+  }
 }
 
 module.exports = {

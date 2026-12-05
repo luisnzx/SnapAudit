@@ -422,6 +422,17 @@ app.whenReady().then(async () => {
     return res;
   });
 
+  ipcMain.handle('snapaudit:kill-app', async (_e, procName) => {
+    const res = await blockManager.killAppByName(procName);
+    if (res?.ok && mainWindow && !mainWindow.isDestroyed()) {
+      try {
+        const snap = await collectSnapshot();
+        mainWindow.webContents.send('snapaudit:tick', snap);
+      } catch {}
+    }
+    return res;
+  });
+
   // 1. PhantomStartup IPCs
   ipcMain.handle('snapaudit:scan-startup', () => scanStartupItems());
   ipcMain.handle('snapaudit:toggle-startup', (_e, item, enable) => toggleStartupItem(item, enable));
