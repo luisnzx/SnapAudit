@@ -2,6 +2,9 @@
 
 Inspector de privacidad, red, persistencia y seguridad local para Windows 10/11.
 
+![SnapAudit - Apps y Análisis](assets/screenshot_apps.jpg)
+![SnapAudit - Mapa Global](assets/screenshot_map.jpg)
+
 ## Módulos incluidos
 - **Apps y Análisis Profundo**: Separa tráfico por `Internet`, `Localhost (IPC)`, `Red local (LAN)` y `Puertos en escucha`; distingue servicios ocultos de `svchost.exe`, fabricante, ruta `.exe` y línea de comandos.
 - **Mapa Global (`Natural Earth 50m`)**: Arcos geodésicos interactivos con zoom, empresa/proveedor, propósito del tráfico y bloqueo directo.
