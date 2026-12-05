@@ -14,7 +14,7 @@ function sanitizeDomain(domain) {
 function sanitizeProcessName(name) {
   return String(name || '')
     .trim()
-    .replace(/[^a-zA-Z0-9._-]/g, '');
+    .replace(/[^a-zA-Z0-9 ._-]/g, '');
 }
 
 function runElevatedPowerShell(script) {
@@ -25,7 +25,7 @@ function runElevatedPowerShell(script) {
       [
         '-NoProfile',
         '-Command',
-        `Start-Process powershell.exe -Verb RunAs -Wait -WindowStyle Hidden -ArgumentList '-NoProfile -ExecutionPolicy Bypass -EncodedCommand ${encoded}'`,
+        `$p = Start-Process powershell.exe -Verb RunAs -PassThru -Wait -WindowStyle Hidden -ArgumentList '-NoProfile -ExecutionPolicy Bypass -EncodedCommand ${encoded}'; exit $p.ExitCode`,
       ],
       { timeout: 30000 },
       (err) => {
@@ -175,7 +175,7 @@ if ($p -and $p.Path) {
 
     if (directOk) return { ok: true };
 
-    const elevatedOk = await runElevatedPowerShell(`Stop-Process -Id ${numPid} -Force`);
+    const elevatedOk = await runElevatedPowerShell(`taskkill /PID ${numPid} /T /F`);
     if (!elevatedOk) {
       return { ok: false, error: 'No se pudo terminar el proceso (requiere permisos o ya cerró)' };
     }
