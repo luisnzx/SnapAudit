@@ -1,35 +1,33 @@
 # SnapAudit
 
-Inspector de privacidad, red, persistencia y seguridad local para Windows 10/11.
+**English** | [Español](README.es.md)
 
-![SnapAudit - Apps y Análisis](assets/screenshot_apps.jpg)
-![SnapAudit - Mapa Global](assets/screenshot_map.jpg)
+Local privacy, network, persistence, and security inspector for Windows 10/11 built with Electron.
 
-## Módulos incluidos
-- **Apps y Análisis Profundo**: Separa tráfico por `Internet`, `Localhost (IPC)`, `Red local (LAN)` y `Puertos en escucha`; distingue servicios ocultos de `svchost.exe`, fabricante, ruta `.exe` y línea de comandos.
-- **Mapa Global (`Natural Earth 50m`)**: Arcos geodésicos interactivos con zoom, empresa/proveedor, propósito del tráfico y bloqueo directo.
-- **PhantomStartup**: Auditoría de Registro (`Run`/`RunOnce`), carpetas de inicio, tareas programadas y servicios de terceros.
-- **DiskPulse**: Monitor de lectura/escritura por proceso en tiempo real, salud de unidades y analizador de carpetas pesadas.
-- **ClipboardVault**: Detección de secretos (API keys, JWT, IBAN, DNI, tarjetas, contraseñas) con autoborrado configurable y conversión de tablas a JSON.
-- **FolderGuard**: Trampa honeypot local con archivos cebo ocultos y captura instantánea de procesos escritores.
-- **PortSentinel**: Registro de accesos a micrófono, cámara y ubicación (`CapabilityAccessManager`) y monitor de dispositivos USB/HID.
-- **Informes y Bandeja**: Puntuación de privacidad `0–100`, exportación de informes `.html`/`.json`, bandeja del sistema e inicio con Windows.
+![SnapAudit - Apps & Deep Analysis](assets/screenshot_apps.jpg)
+![SnapAudit - Global Connection Map](assets/screenshot_map.jpg)
 
-## Comandos
+## Modules Included
+- **Apps & Deep Analysis:** Splits traffic into `Internet`, `Localhost (IPC)`, `Local Network (LAN)`, and `Listening Ports`; identifies hidden `svchost.exe` services, publisher, `.exe` path, and command line.
+- **Global Connection Map (`Natural Earth 50m`):** Interactive geodesic arcs with zoom, ISP/company attribution, traffic purpose, and 1-click firewall blocking.
+- **PhantomStartup:** Audits Registry (`Run`/`RunOnce`), Startup folders, Scheduled Tasks, and third-party services.
+- **DiskPulse:** Real-time per-process disk read/write monitor, drive health, and large folder analyzer.
+- **ClipboardVault:** Detects sensitive secrets (API keys, JWT, IBAN, IDs, cards, passwords) with configurable auto-clear and table-to-JSON conversion.
+- **FolderGuard:** Local honeypot trap with hidden decoy files and instant capture of writer processes.
+- **PortSentinel:** Logs microphone, camera, and location accesses (`CapabilityAccessManager`) and monitors USB/HID devices.
+- **Reports & System Tray:** `0–100` privacy health score, `.html`/`.json` report export, system tray, and Windows startup option.
+
+## Commands
 ```powershell
-npm start        # Arranca la aplicación en modo desarrollo
-npm test         # Ejecuta la suite de pruebas unitarias
-npm run build    # Genera la distribución empaquetada en dist/
+npm install      # Install dependencies
+npm start        # Launch the app in development mode
+npm test         # Run unit test suite
+npm run build    # Build packaged distribution in dist/
 ```
 
-## Generación de licencias offline
-SnapAudit incluye validación de claves offline en `src/engine/settingsStore.js` con formato `SNAP-XXXX-XXXX-CCCC`:
+## Offline License Generation
+SnapAudit includes offline license key validation in `src/engine/settingsStore.js` (`SNAP-XXXX-XXXX-CCCC`):
 ```powershell
 node -e "const { generateLicenseKey } = require('./src/engine/settingsStore'); console.log(generateLicenseKey('CLIENT01'));"
 ```
-Puedes conectar ese generador a un webhook de **LemonSqueezy**, **Gumroad** o **Stripe** para enviar la clave automáticamente tras la compra.
-
-## Checklist antes de vender al público
-1. **Firma digital de código (Code Signing)**: Para evitar que **Windows Smart App Control** o **SmartScreen** muestren avisos al usuario final, firma `SnapAudit.exe` y el instalador con un certificado **Azure Trusted Signing** (~9,99 $/mes) o un certificado EV.
-2. **Instalador Windows**: Ejecuta `npm run build` desde una terminal estándar de Windows para generar el paquete final en `dist/`.
-3. **Landing page**: Tienes una plantilla lista en `site/index.html` para publicar en Cloudflare Pages, Vercel o Netlify junto al enlace de pago.
+You can connect this generator to **LemonSqueezy**, **Gumroad**, or **Stripe** webhooks to deliver keys automatically.
