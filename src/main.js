@@ -479,14 +479,21 @@ app.whenReady().then(async () => {
   createWindow();
   createTray();
 
+  let isCollecting = false;
   setInterval(async () => {
+    if (isCollecting || !mainWindow || mainWindow.isDestroyed() || !mainWindow.isVisible() || mainWindow.isMinimized()) {
+      return;
+    }
+    isCollecting = true;
     try {
       const snap = await collectSnapshot();
       if (mainWindow && !mainWindow.isDestroyed()) {
         mainWindow.webContents.send('snapaudit:tick', snap);
       }
-    } catch {}
-  }, 2500);
+    } catch {} finally {
+      isCollecting = false;
+    }
+  }, 6000);
 
   // Fast 800ms clipboard guard loop
   setInterval(() => {
