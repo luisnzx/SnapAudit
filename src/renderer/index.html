@@ -16,23 +16,23 @@
       </div>
 
       <nav class="tabs" role="tablist">
-        <button class="tab-btn active" data-tab="apps">Apps</button>
-        <button class="tab-btn" data-tab="map">Mapa</button>
-        <button class="tab-btn" data-tab="connections">Tráfico</button>
-        <button class="tab-btn" data-tab="startup">Inicio</button>
-        <button class="tab-btn" data-tab="disk">Disco</button>
-        <button class="tab-btn" data-tab="clipboard">Portapapeles <span class="tab-pill" id="clip-badge" hidden></span></button>
-        <button class="tab-btn" data-tab="guard">Trampa <span class="tab-pill danger" id="guard-badge" hidden></span></button>
-        <button class="tab-btn" data-tab="sensors">Sensores</button>
-        <button class="tab-btn" data-tab="blocks">Bloqueos</button>
+        <button class="tab-btn active" data-tab="apps" data-i18n="tab_apps">Apps</button>
+        <button class="tab-btn" data-tab="map" data-i18n="tab_map">Map</button>
+        <button class="tab-btn" data-tab="connections" data-i18n="tab_traffic">Traffic</button>
+        <button class="tab-btn" data-tab="startup" data-i18n="tab_startup">Startup</button>
+        <button class="tab-btn" data-tab="disk" data-i18n="tab_disk">Disk</button>
+        <button class="tab-btn" data-tab="clipboard"><span data-i18n="tab_clipboard">Clipboard</span> <span class="tab-pill" id="clip-badge" hidden></span></button>
+        <button class="tab-btn" data-tab="guard"><span data-i18n="tab_guard">Honeypot</span> <span class="tab-pill danger" id="guard-badge" hidden></span></button>
+        <button class="tab-btn" data-tab="sensors" data-i18n="tab_sensors">Sensors</button>
+        <button class="tab-btn" data-tab="blocks" data-i18n="tab_blocks">Blocks</button>
       </nav>
 
       <div class="top-actions">
-        <span class="score-pill" id="privacy-score-pill" title="Puntuación de privacidad en vivo">Salud: --/100</span>
-        <button class="btn-chip" id="btn-export-html" title="Exportar informe HTML">Exportar</button>
-        <button class="btn-chip" id="btn-open-settings" title="Ajustes y Licencia">Ajustes</button>
-        <button class="btn-chip" id="btn-pause">Pausar</button>
-        <span class="live-indicator" id="live-status"><span class="dot"></span> En vivo</span>
+        <span class="score-pill" id="privacy-score-pill" title="Live privacy score">Health: --/100</span>
+        <button class="btn-chip" id="btn-export-html" data-i18n="btn_export">Export</button>
+        <button class="btn-chip" id="btn-open-settings" data-i18n="btn_settings">Settings</button>
+        <button class="btn-chip" id="btn-pause" data-i18n="btn_pause">Pause</button>
+        <span class="live-indicator" id="live-status"><span class="dot"></span> <span data-i18n="live_status">Live</span></span>
       </div>
     </header>
 
@@ -469,17 +469,26 @@
       </div>
 
       <div class="form-stack">
+        <div class="field">
+          <label for="set-language" data-i18n="set_lang_label">Language / Idioma</label>
+          <select id="set-language">
+            <option value="en">English (Default)</option>
+            <option value="es">Español</option>
+            <option value="ru">Русский</option>
+            <option value="zh">中文</option>
+          </select>
+        </div>
         <label class="check">
           <input type="checkbox" id="set-minimize-tray" />
-          <span>Minimizar a la bandeja del sistema al cerrar (protección 24/7)</span>
+          <span data-i18n="set_tray">Minimize to system tray on close (24/7 protection)</span>
         </label>
         <label class="check">
           <input type="checkbox" id="set-start-windows" />
-          <span>Arrancar automáticamente con Windows</span>
+          <span data-i18n="set_startup">Start automatically with Windows</span>
         </label>
         <label class="check">
           <input type="checkbox" id="set-autoarm-guard" />
-          <span>Armar trampa anti-ransomware (FolderGuard) al abrir SnapAudit</span>
+          <span data-i18n="set_guard">Arm anti-ransomware trap (FolderGuard) on startup</span>
         </label>
         <div class="field-row two">
           <label class="check">

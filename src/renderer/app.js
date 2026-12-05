@@ -8,6 +8,96 @@ let activeTab = 'apps';
 let mapHitRegions = [];
 let startupItemsCache = [];
 let startupLoaded = false;
+let snapLang = 'en';
+
+const SNAP_I18N = {
+  en: {
+    tab_apps: 'Apps',
+    tab_map: 'Map',
+    tab_traffic: 'Traffic',
+    tab_startup: 'Startup',
+    tab_disk: 'Disk',
+    tab_clipboard: 'Clipboard',
+    tab_guard: 'Honeypot',
+    tab_sensors: 'Sensors',
+    tab_blocks: 'Blocks',
+    btn_export: 'Export',
+    btn_settings: 'Settings',
+    btn_pause: 'Pause',
+    live_status: 'Live',
+    set_lang_label: 'Language',
+    set_tray: 'Minimize to system tray on close (24/7 protection)',
+    set_startup: 'Start automatically with Windows',
+    set_guard: 'Arm anti-ransomware trap (FolderGuard) on startup',
+  },
+  es: {
+    tab_apps: 'Apps',
+    tab_map: 'Mapa',
+    tab_traffic: 'Tráfico',
+    tab_startup: 'Inicio',
+    tab_disk: 'Disco',
+    tab_clipboard: 'Portapapeles',
+    tab_guard: 'Trampa',
+    tab_sensors: 'Sensores',
+    tab_blocks: 'Bloqueos',
+    btn_export: 'Exportar',
+    btn_settings: 'Ajustes',
+    btn_pause: 'Pausar',
+    live_status: 'En vivo',
+    set_lang_label: 'Idioma',
+    set_tray: 'Minimizar a la bandeja del sistema al cerrar (protección 24/7)',
+    set_startup: 'Arrancar automáticamente con Windows',
+    set_guard: 'Armar trampa anti-ransomware (FolderGuard) al abrir SnapAudit',
+  },
+  ru: {
+    tab_apps: 'Приложения',
+    tab_map: 'Карта',
+    tab_traffic: 'Трафик',
+    tab_startup: 'Автозапуск',
+    tab_disk: 'Диск',
+    tab_clipboard: 'Буфер',
+    tab_guard: 'Ловушка',
+    tab_sensors: 'Сенсоры',
+    tab_blocks: 'Блокировки',
+    btn_export: 'Экспорт',
+    btn_settings: 'Настройки',
+    btn_pause: 'Пауза',
+    live_status: 'В реальном времени',
+    set_lang_label: 'Язык',
+    set_tray: 'Сворачивать в трей при закрытии (защита 24/7)',
+    set_startup: 'Запускать автоматически с Windows',
+    set_guard: 'Включать анти-шифровальщик (FolderGuard) при запуске',
+  },
+  zh: {
+    tab_apps: '应用',
+    tab_map: '地图',
+    tab_traffic: '流量',
+    tab_startup: '启动项',
+    tab_disk: '磁盘',
+    tab_clipboard: '剪贴板',
+    tab_guard: '诱饵陷阱',
+    tab_sensors: '传感器',
+    tab_blocks: '拦截',
+    btn_export: '导出',
+    btn_settings: '设置',
+    btn_pause: '暂停',
+    live_status: '实时',
+    set_lang_label: '语言',
+    set_tray: '关闭时最小化到系统托盘 (24/7 保护)',
+    set_startup: '随 Windows 自动启动',
+    set_guard: '启动时自动启用防勒索陷阱 (FolderGuard)',
+  },
+};
+
+function applySnapLanguage(lang) {
+  snapLang = SNAP_I18N[lang] ? lang : 'en';
+  document.documentElement.lang = snapLang;
+  const dict = SNAP_I18N[snapLang];
+  document.querySelectorAll('[data-i18n]').forEach((el) => {
+    const k = el.getAttribute('data-i18n');
+    if (k && dict[k]) el.textContent = dict[k];
+  });
+}
 
 function formatBytes(bytes) {
   const b = Number(bytes) || 0;
@@ -927,6 +1017,7 @@ function bindEvents() {
 
   async function openSettingsModal() {
     const s = await window.snapauditAPI.getSettings();
+    document.getElementById('set-language').value = s.language || 'en';
     document.getElementById('set-minimize-tray').checked = Boolean(s.minimizeToTray);
     document.getElementById('set-start-windows').checked = Boolean(s.startWithWindows);
     document.getElementById('set-autoarm-guard').checked = Boolean(s.autoArmFolderGuard);
@@ -949,8 +1040,15 @@ function bindEvents() {
     }
   });
 
+  document.getElementById('set-language').addEventListener('change', async (e) => {
+    const lang = e.target.value;
+    applySnapLanguage(lang);
+    await window.snapauditAPI.updateSettings({ language: lang });
+  });
+
   document.getElementById('btn-save-settings').addEventListener('click', async () => {
     const updated = await window.snapauditAPI.updateSettings({
+      language: document.getElementById('set-language').value,
       minimizeToTray: document.getElementById('set-minimize-tray').checked,
       startWithWindows: document.getElementById('set-start-windows').checked,
       autoArmFolderGuard: document.getElementById('set-autoarm-guard').checked,
@@ -1174,12 +1272,14 @@ function bindEvents() {
 async function init() {
   setupTabs();
   bindEvents();
-  const [atlas, snap, clip, guard] = await Promise.all([
+  const [settings, atlas, snap, clip, guard] = await Promise.all([
+    window.snapauditAPI.getSettings(),
     window.snapauditAPI.getWorldAtlas(),
     window.snapauditAPI.getSnapshot(),
     window.snapauditAPI.getClipboardState(),
     window.snapauditAPI.getGuardState(),
   ]);
+  applySnapLanguage(settings?.language || 'en');
   window.SnapAuditMap.setAtlas(atlas);
   render(snap);
   renderClipboard(clip);

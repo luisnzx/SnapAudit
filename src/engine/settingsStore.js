@@ -3,6 +3,7 @@ const path = require('path');
 const crypto = require('crypto');
 
 const DEFAULT_SETTINGS = {
+  language: 'en',
   minimizeToTray: true,
   startWithWindows: false,
   autoArmFolderGuard: false,
