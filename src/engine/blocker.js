@@ -14,7 +14,7 @@ function sanitizeDomain(domain) {
 function sanitizeProcessName(name) {
   return String(name || '')
     .trim()
-    .replace(/[^a-zA-Z0-9 ._-]/g, '');
+    .replace(/[^a-zA-Z0-9._-]/g, '');
 }
 
 function runElevatedPowerShell(script) {
@@ -118,12 +118,13 @@ ipconfig /flushdns | Out-Null
 
   async blockProcess(rawName) {
     const procName = sanitizeProcessName(rawName);
-    if (!procName) return { ok: false, error: 'Proceso inválido' };
+    const lookupName = String(rawName || '').trim().replace(/[^a-zA-Z0-9 ._-]/g, '');
+    if (!procName || !lookupName) return { ok: false, error: 'Proceso inválido' };
     const ruleName = `SnapAudit Block ${procName}`;
 
     // Resolve executable path via Get-Process, then add Windows Firewall outbound rule
     const psScript = `
-$base = [System.IO.Path]::GetFileNameWithoutExtension("${procName}")
+$base = [System.IO.Path]::GetFileNameWithoutExtension("${lookupName}")
 $p = Get-Process -Name $base -ErrorAction SilentlyContinue | Select-Object -First 1
 if ($p -and $p.Path) {
   netsh advfirewall firewall delete rule name="${ruleName}" | Out-Null
