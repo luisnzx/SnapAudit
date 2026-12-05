@@ -26,6 +26,23 @@ let portSentinel = null;
 let settingsStore = null;
 let lastSnapshot = null;
 
+// Optimización Electron: limitar heap V8, desactivar GPU innecesaria y evitar instancias duplicadas
+app.commandLine.appendSwitch('js-flags', '--max-old-space-size=128');
+app.disableHardwareAcceleration();
+
+if (!app.requestSingleInstanceLock()) {
+  app.quit();
+  process.exit(0);
+}
+
+app.on('second-instance', () => {
+  if (mainWindow && !mainWindow.isDestroyed()) {
+    if (!mainWindow.isVisible()) mainWindow.show();
+    if (mainWindow.isMinimized()) mainWindow.restore();
+    mainWindow.focus();
+  }
+});
+
 const processHistory = new Map();
 const prevIoByPid = new Map();
 
@@ -495,15 +512,15 @@ app.whenReady().then(async () => {
     }
   }, 6000);
 
-  // Fast 800ms clipboard guard loop
+  // Clipboard guard loop (cada 2s y solo envía a UI si la ventana es visible)
   setInterval(() => {
     try {
       const clipState = clipboardVault.poll();
-      if (mainWindow && !mainWindow.isDestroyed()) {
+      if (mainWindow && !mainWindow.isDestroyed() && mainWindow.isVisible()) {
         mainWindow.webContents.send('snapaudit:clipboard', clipState);
       }
     } catch {}
-  }, 800);
+  }, 2000);
 });
 
 app.on('before-quit', () => {
